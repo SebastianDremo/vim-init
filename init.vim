@@ -11,6 +11,7 @@ set number
 call plug#begin()
 Plug 'junegunn/fzf', { 'do': { -> fzf#install() } }
 Plug 'junegunn/fzf.vim'
+Plug 'nvim-treesitter/nvim-treesitter', {'do': ':TSUpdate'}
 Plug 'windwp/nvim-autopairs'
 Plug 'rebelot/kanagawa.nvim'
 Plug 'williamboman/mason.nvim'
@@ -21,6 +22,7 @@ Plug 'hrsh7th/cmp-nvim-lsp'
 Plug 'hrsh7th/cmp-buffer'
 Plug 'hrsh7th/cmp-path'
 Plug 'hrsh7th/vim-vsnip'
+Plug 'abecodes/tabout.nvim', {'after': ['nvim-cmp', 'nvim-treesitter']}
 call plug#end()
 
 let g:kanagawa_transparent = v:true
@@ -59,6 +61,16 @@ cmp.setup({
     ['<Tab>'] = cmp.mapping.confirm({ select = true }),
   }
 })
+
+require('tabout').setup {
+  tabkey = '<Tab>',
+  backwards_tabkey = '<S-Tab>',
+  act_as_tab = true,
+  enable_backward = true,
+  completion = false,
+  ignore_beginning = true,
+  exclude = {}
+}
 EOF
 
 "keymaps 
